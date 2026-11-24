@@ -4,6 +4,8 @@ import com.example.ai_feedback_classifier.enums.FeedbackCategory;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Component;
 
+import java.util.Locale;
+
 @Component
 public class SpringAiFeedbackClassifier {
 
@@ -13,7 +15,7 @@ public class SpringAiFeedbackClassifier {
         this.chatClient = builder.build();
     }
 
-    public String call(String message){
+    public FeedbackCategory call(String message){
         String response = chatClient.prompt()
                 .system("""
                                 Classify customer feedback into exactly one category:
@@ -25,10 +27,21 @@ public class SpringAiFeedbackClassifier {
                 .user(message)
                 .call()
                 .content();
-        assert response != null;
-        return response.trim().toUpperCase();
+
+        return mapAiCategory(response.trim().toUpperCase(Locale.ROOT));
     }
 
+
+    private FeedbackCategory mapAiCategory(String category){
+        return switch (category) {
+            case "BILLING" -> FeedbackCategory.BILLING;
+            case "DELIVERY" -> FeedbackCategory.DELIVERY;
+            case "PRODUCT" -> FeedbackCategory.PRODUCT;
+            case "OTHER" -> FeedbackCategory.OTHER;
+            default -> throw new IllegalArgumentException("Unsupported AI classification");
+        };
+
+    }
 
 
 

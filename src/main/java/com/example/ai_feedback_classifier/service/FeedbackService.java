@@ -15,19 +15,8 @@ public class FeedbackService {
     }
 
     public ClassificationResponse classifyThis(String userFeedback){
-        String response = classifier.call(userFeedback);
-        FeedbackCategory category = mapAiCategory(response);
-        return new ClassificationResponse(category);
+        FeedbackCategory response = classifier.call(userFeedback);
+        return new ClassificationResponse(response);
     }
 
-    private FeedbackCategory mapAiCategory(String category){
-        return switch (category) {
-            case "BILLING" -> FeedbackCategory.BILLING;
-            case "DELIVERY" -> FeedbackCategory.DELIVERY;
-            case "PRODUCT" -> FeedbackCategory.PRODUCT;
-            case "OTHER" -> FeedbackCategory.OTHER;
-            default -> throw new IllegalArgumentException("Unsupported AI classification");
-        };
-
-    }
 }
