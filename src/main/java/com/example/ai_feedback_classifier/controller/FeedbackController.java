@@ -3,6 +3,8 @@ package com.example.ai_feedback_classifier.controller;
 import com.example.ai_feedback_classifier.dtos.ClassificationRequest;
 import com.example.ai_feedback_classifier.dtos.ClassificationResponse;
 import com.example.ai_feedback_classifier.service.FeedbackService;
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,7 +19,7 @@ public class FeedbackController {
     }
 
     @PostMapping("/api/classify")
-    public ClassificationResponse classify(@RequestBody ClassificationRequest classificationRequest) {
+    public ClassificationResponse classify(@Valid @RequestBody ClassificationRequest classificationRequest) {
 
         return feedbackService.classifyThis(classificationRequest.message());
     }
