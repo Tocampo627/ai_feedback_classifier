@@ -1,5 +1,8 @@
-package com.example.ai_feedback_classifier;
+package com.example.ai_feedback_classifier.controller;
 
+import com.example.ai_feedback_classifier.dtos.ClassificationRequest;
+import com.example.ai_feedback_classifier.dtos.ClassificationResponse;
+import com.example.ai_feedback_classifier.service.FeedbackService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;

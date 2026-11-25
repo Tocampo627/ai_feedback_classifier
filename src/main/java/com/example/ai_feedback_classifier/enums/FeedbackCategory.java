@@ -1,4 +1,4 @@
-package com.example.ai_feedback_classifier;
+package com.example.ai_feedback_classifier.enums;
 
 public enum FeedbackCategory {
     BILLING,
