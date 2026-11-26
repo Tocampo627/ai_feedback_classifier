@@ -1,7 +1,34 @@
 package com.example.ai_feedback_classifier.exception;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ProblemDetail handleHttpMessageNotReadableException(HttpMessageNotReadableException ex) {
+        ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
+        problem.setTitle("Invalid Request");
+        problem.setDetail("Request body is missing");
+        problem.setStatus(HttpStatus.BAD_REQUEST);
+        return problem;
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ProblemDetail handleValidationException(
+            MethodArgumentNotValidException ex) {
+        // 1. Create a ProblemDetail with HTTP
+        ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
+        // 2. Set a descriptive title
+        problem.setTitle("Invalid Request");
+        // 3. Set a safe, understandable detail
+        problem.setDetail("Request body is not valid or is malformed");
+        // 4. Return the ProblemDetail
+        return problem;
+    }
 }

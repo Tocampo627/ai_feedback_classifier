@@ -20,7 +20,6 @@ public class FeedbackController {
 
     @PostMapping("/api/classify")
     public ClassificationResponse classify(@Valid @RequestBody ClassificationRequest classificationRequest) {
-
         return feedbackService.classifyThis(classificationRequest.message());
     }
 }
