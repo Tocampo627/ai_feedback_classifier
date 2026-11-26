@@ -20,14 +20,24 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ProblemDetail handleValidationException(
-            MethodArgumentNotValidException ex) {
+    public ProblemDetail handleValidationException(MethodArgumentNotValidException ex) {
         // 1. Create a ProblemDetail with HTTP
         ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
         // 2. Set a descriptive title
         problem.setTitle("Invalid Request");
         // 3. Set a safe, understandable detail
         problem.setDetail("Request body is not valid or is malformed");
+        // 4. Return the ProblemDetail
+        return problem;
+    }
+    @ExceptionHandler(InvalidAiResponseException.class)
+    public ProblemDetail handleInvalidAiResponseException(InvalidAiResponseException ex) {
+        // 1. Create a ProblemDetail with HTTP
+        ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.BAD_GATEWAY);
+        // 2. Set a descriptive title
+        problem.setTitle("Invalid Upstream Service Response");
+        // 3. Set a safe, understandable detail
+        problem.setDetail("An invalid response from an upstream service");
         // 4. Return the ProblemDetail
         return problem;
     }
