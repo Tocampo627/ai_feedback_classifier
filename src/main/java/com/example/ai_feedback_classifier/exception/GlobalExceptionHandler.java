@@ -14,7 +14,7 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleHttpMessageNotReadableException(HttpMessageNotReadableException ex) {
         ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
         problem.setTitle("Invalid Request");
-        problem.setDetail("Request body is missing");
+        problem.setDetail("Request body is missing or malformed");
         problem.setStatus(HttpStatus.BAD_REQUEST);
         return problem;
     }

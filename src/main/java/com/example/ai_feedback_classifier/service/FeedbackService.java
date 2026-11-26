@@ -17,11 +17,6 @@ public class FeedbackService {
 
     public ClassificationResponse classifyThis(String userFeedback){
         FeedbackCategory response = classifier.call(userFeedback);
-        if (response == null) {
-            throw new InvalidAiResponseException(
-                    "AI returned an empty classification"
-            );
-        }
         return new ClassificationResponse(response);
     }
 

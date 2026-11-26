@@ -1,6 +1,7 @@
 package com.example.ai_feedback_classifier.integration;
 
 import com.example.ai_feedback_classifier.enums.FeedbackCategory;
+import com.example.ai_feedback_classifier.exception.InvalidAiResponseException;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Component;
 
@@ -27,7 +28,11 @@ public class SpringAiFeedbackClassifier {
                 .user(message)
                 .call()
                 .content();
-
+        if (response == null) {
+            throw new InvalidAiResponseException(
+                    "AI returned an empty classification"
+            );
+        }
         return mapAiCategory(response.trim().toUpperCase(Locale.ROOT));
     }
 
@@ -38,7 +43,7 @@ public class SpringAiFeedbackClassifier {
             case "DELIVERY" -> FeedbackCategory.DELIVERY;
             case "PRODUCT" -> FeedbackCategory.PRODUCT;
             case "OTHER" -> FeedbackCategory.OTHER;
-            default -> throw new IllegalArgumentException("Unsupported AI classification");
+            default -> throw new InvalidAiResponseException("Unsupported AI classification");
         };
 
     }
