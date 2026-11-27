@@ -30,6 +30,7 @@ public class GlobalExceptionHandler {
         // 4. Return the ProblemDetail
         return problem;
     }
+
     @ExceptionHandler(InvalidAiResponseException.class)
     public ProblemDetail handleInvalidAiResponseException(InvalidAiResponseException ex) {
         // 1. Create a ProblemDetail with HTTP
@@ -41,4 +42,18 @@ public class GlobalExceptionHandler {
         // 4. Return the ProblemDetail
         return problem;
     }
+
+    @ExceptionHandler(AiProviderException.class)
+    public ProblemDetail handleAiProviderException(AiProviderException ex) {
+        // 1. Create a ProblemDetail with HTTP
+        ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.BAD_GATEWAY);
+        problem.setStatus(502);
+        // 2. Set a descriptive title
+        problem.setTitle("AI Provider Unavailable");
+        // 3. Set a safe, understandable detail
+        problem.setDetail("Classification Service is Currently Unavailable");
+        // 4. Return the ProblemDetail
+        return problem;
+    }
+
 }
