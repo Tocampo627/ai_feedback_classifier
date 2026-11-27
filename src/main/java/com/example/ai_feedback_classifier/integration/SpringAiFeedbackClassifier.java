@@ -33,7 +33,7 @@ public class SpringAiFeedbackClassifier {
                     .call()
                     .content();
         } catch (OpenAIException ex) {
-            throw new AiProviderException("AI provider request failed");
+            throw new AiProviderException("AI provider request failed",ex);
         }
 
         if (response == null) {
