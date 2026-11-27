@@ -53,11 +53,6 @@
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-http-client</artifactId>
-            <version>4.2.0</version>
-        </dependency>
     </dependencies>
     <dependencyManagement>
         <dependencies>
