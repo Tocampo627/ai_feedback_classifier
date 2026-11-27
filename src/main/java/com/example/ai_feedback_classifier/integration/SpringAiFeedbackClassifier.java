@@ -1,10 +1,11 @@
 package com.example.ai_feedback_classifier.integration;
 
 import com.example.ai_feedback_classifier.enums.FeedbackCategory;
+import com.example.ai_feedback_classifier.exception.AiProviderException;
 import com.example.ai_feedback_classifier.exception.InvalidAiResponseException;
+import com.openai.errors.OpenAIException;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Component;
-
 import java.util.Locale;
 
 @Component
@@ -17,17 +18,24 @@ public class SpringAiFeedbackClassifier {
     }
 
     public FeedbackCategory call(String message){
-        String response = chatClient.prompt()
-                .system("""
-                                Classify customer feedback into exactly one category:
-                                BILLING, DELIVERY, PRODUCT, or OTHER.
+        String response;
 
-                                Use OTHER when none of the first three categories apply.
-                                Return only the category name.
-                 """)
-                .user(message)
-                .call()
-                .content();
+        try {
+             response = chatClient.prompt()
+                    .system("""
+                                           Classify customer feedback into exactly one category:
+                                           BILLING, DELIVERY, PRODUCT, or OTHER.
+                            
+                                           Use OTHER when none of the first three categories apply.
+                                           Return only the category name.
+                            """)
+                    .user(message)
+                    .call()
+                    .content();
+        } catch (OpenAIException ex) {
+            throw new AiProviderException("AI provider request failed");
+        }
+
         if (response == null) {
             throw new InvalidAiResponseException(
                     "AI returned an empty classification"
