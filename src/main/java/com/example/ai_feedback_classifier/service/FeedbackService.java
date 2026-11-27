@@ -2,7 +2,6 @@ package com.example.ai_feedback_classifier.service;
 
 import com.example.ai_feedback_classifier.dtos.ClassificationResponse;
 import com.example.ai_feedback_classifier.enums.FeedbackCategory;
-import com.example.ai_feedback_classifier.exception.InvalidAiResponseException;
 import com.example.ai_feedback_classifier.integration.SpringAiFeedbackClassifier;
 import org.springframework.stereotype.Service;
 
