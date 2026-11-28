@@ -117,7 +117,8 @@ public class SpringAiFeedbackClassifierTest {
         assertThatThrownBy(() -> {
             serviceUnderTest.call("I was charged twice");
         }).isInstanceOf(AiProviderException.class)
-                .hasMessageContaining("AI provider request failed");
+                .hasMessageContaining("AI provider request failed")
+                .hasCauseInstanceOf(OpenAIException.class);
 
     }
 }
