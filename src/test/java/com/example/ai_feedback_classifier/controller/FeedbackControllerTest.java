@@ -4,6 +4,7 @@ import com.example.ai_feedback_classifier.dtos.ClassificationResponse;
 import com.example.ai_feedback_classifier.enums.FeedbackCategory;
 import com.example.ai_feedback_classifier.exception.AiProviderException;
 import com.example.ai_feedback_classifier.exception.GlobalExceptionHandler;
+import com.example.ai_feedback_classifier.exception.InvalidAiResponseException;
 import com.example.ai_feedback_classifier.service.FeedbackService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,6 +42,7 @@ public class FeedbackControllerTest {
         mockMvc.perform(post("/api/classify")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"message\":\"I was charged twice\"}"))
+                .andExpect(jsonPath("$.category").value("BILLING"))
                 .andExpect(status().isOk());
     }
     @Test
@@ -110,6 +112,24 @@ public class FeedbackControllerTest {
                 .andExpect(status().isBadGateway())
                 .andExpect(jsonPath("$.title").value("AI Provider Unavailable"))
                 .andExpect(jsonPath("$.status").value(502));
+    }
+
+    @Test
+    void shouldReturnBadGatewayForInvalidAiResponse() throws Exception {
+        //GIVEN
+        when(feedbackService.classifyThis(anyString()))
+                .thenThrow(new InvalidAiResponseException(
+                        "Unsupported AI classification"
+                ));
+        //WHEN
+
+        //THEN
+        mockMvc.perform(post("/api/classify")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"message\":\"I was charged twice\"}"))
+                .andExpect(status().isBadGateway())
+                .andExpect(status().isBadGateway())
+                .andExpect(jsonPath("$.title").value("Invalid Upstream Service Response"));
     }
 
 }
