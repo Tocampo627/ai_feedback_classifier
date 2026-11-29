@@ -5,6 +5,8 @@
 /.idea/
 *.iml
 
-# Environment variables and secrets
 .env
 .env.*
+
+frontend/node_modules/
+frontend/dist/
