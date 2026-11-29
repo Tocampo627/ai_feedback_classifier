@@ -1,0 +1,244 @@
+
+:root {
+    --forest: #24543b;
+    --forest-dark: #193e2b;
+    --sage: #eaf2e9;
+    --sage-border: #d4e5d6;
+    --cream: #f5f5ee;
+    --text: #243c2d;
+    --muted: #6b766f;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 36px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.site-header {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 64px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--forest-dark);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+}
+
+.brand-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--forest);
+    color: white;
+    font-size: 24px;
+}
+
+.header-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+.feedback-card {
+    width: 100%;
+    max-width: 600px;
+    background: #ffffff;
+    border: 1px solid #e7ebe3;
+    border-radius: 20px;
+    padding: 46px;
+    box-shadow: 0 12px 40px rgba(25, 62, 43, 0.05);
+}
+
+.eyebrow {
+    color: #3d7351;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.feedback-card h1 {
+    color: var(--forest-dark);
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 650;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin: 14px 0;
+}
+
+.description {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    font-size: 15px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-field label {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.form-field textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 145px;
+    padding: 16px;
+    border: 1px solid #d6ded5;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
+    line-height: 1.6;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-field textarea::placeholder {
+    color: #a0aaa1;
+}
+
+.form-field textarea:focus {
+    outline: none;
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(36, 84, 59, 0.12);
+}
+
+.submit-button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: none;
+    border-radius: 10px;
+    background: var(--forest);
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.submit-button:hover:not(:disabled) {
+    background: var(--forest-dark);
+    transform: translateY(-1px);
+}
+
+.submit-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.submit-button:focus-visible {
+    outline: 3px solid #a5c5aa;
+    outline-offset: 3px;
+}
+
+.result-card {
+    margin-top: 24px;
+    padding: 20px;
+    background: var(--sage);
+    border: 1px solid var(--sage-border);
+    border-radius: 12px;
+}
+
+.result-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--forest);
+    font-weight: 650;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.check-icon {
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--forest);
+    color: white;
+    font-size: 13px;
+}
+
+.result-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #526a58;
+    font-size: 14px;
+}
+
+.category-badge {
+    border-radius: 100px;
+    background: #d4e5d6;
+    color: var(--forest-dark);
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.error-message {
+    margin-top: 20px;
+    padding: 14px;
+    background: #fff1ed;
+    color: #9d4130;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.site-footer {
+    margin-top: 48px;
+    color: #87968a;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 24px 16px;
+    }
+
+    .site-header {
+        margin-bottom: 36px;
+    }
+
+    .header-label {
+        font-size: 9px;
+    }
+
+    .feedback-card {
+        padding: 28px 22px;
+    }
+}
