@@ -26,4 +26,5 @@ Each request is processed by the controller and service layers before reaching t
 
 If the model returns an unsupported value, the application rejects it instead of defaulting to `OTHER`. The `OTHER` category is a valid classification and not a fallback for failed AI responses.
 
-
+---
+**Model evaluation:** I tested the classifier using typical customer reviews, ambiguous complaints, and invalid inputs. Simple feedback was categorized as expected. When reviews included multiple issues, results sometimes varied but remained reasonable. This highlights the importance of clear category definitions and prioritization rules.
